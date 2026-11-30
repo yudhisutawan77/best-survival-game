@@ -1,0 +1,54 @@
+/* Emberlight — HUD and overlays. Same ash-and-amber art as the world itself. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0c0f14; font-family: Georgia, 'Times New Roman', serif; }
+#wrap { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 10px; }
+#stage { position: relative; width: min(1280px, 100%); }
+#game { display: block; width: 100%; height: auto; border: 2px solid #3a2c1c; border-radius: 8px; background: #1c2b3a; cursor: crosshair; }
+
+#hud { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; padding: 10px 12px; }
+#topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.meters { display: flex; flex-direction: column; gap: 5px; }
+.meter { display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 2px #000; }
+.meter .ico { font-size: 15px; width: 20px; text-align: center; }
+.meter b { color: #fff; font-size: 13px; min-width: 26px; }
+.bar { width: 170px; height: 13px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.35); border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.25s; }
+.fill.hp { background: linear-gradient(#ff7b7b, #c0392b); }
+.fill.hu { background: linear-gradient(#ffd166, #e67e22); }
+.fill.oil { background: linear-gradient(#ffe08a, #f39c12); }
+
+#clockbox { text-align: center; color: #fff; text-shadow: 0 1px 3px #000; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; letter-spacing: 1px; margin-right: 8px; }
+.badge.day { background: #e8a91c; color: #201400; }
+.badge.night { background: #3b2a6b; color: #cfe8ff; }
+#clock { font-size: 15px; font-weight: bold; }
+
+#inv { display: flex; gap: 10px; align-items: center; color: #fff; font-size: 15px; text-shadow: 0 1px 3px #000; pointer-events: auto; }
+#inv span { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 4px 8px; }
+#eatBtn { font-family: inherit; font-size: 13px; background: #2f5d50; color: #fff; border: 1px solid #7fb89f; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+#eatBtn:hover { background: #3d7a68; }
+
+#objective { margin-top: 8px; color: #ffe9b0; font-size: 14px; font-style: italic; text-shadow: 0 1px 3px #000; max-width: 640px; }
+#toasts { margin-top: 6px; font-size: 14px; text-shadow: 0 1px 3px #000; }
+#toasts div { margin-top: 2px; }
+#help { position: absolute; left: 12px; bottom: 84px; width: 300px; color: rgba(255,255,255,0.8); font-size: 11px; line-height: 1.5; text-shadow: 0 1px 2px #000; pointer-events: none; }
+
+#hotbar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px; display: flex; gap: 7px; }
+.slot { width: 104px; background: rgba(10,12,18,0.72); border: 2px solid rgba(255,255,255,0.28); border-radius: 9px; color: #fff; padding: 6px 7px 5px; cursor: pointer; text-align: center; }
+.slot:hover { border-color: #ffd166; }
+.slot.selected { border-color: #ffd166; background: rgba(60,44,10,0.85); box-shadow: 0 0 10px rgba(255,209,102,0.5); }
+.slot.cant { opacity: 0.55; }
+.slot .key { display: block; font-size: 11px; color: #ffd166; }
+.slot .nm { display: block; font-size: 13px; font-weight: bold; }
+.slot .cost { display: block; font-size: 11px; color: #cfd6e4; }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,8,14,0.72); border-radius: 8px; z-index: 5; }
+.panel { max-width: 620px; margin: 20px; background: linear-gradient(#1d2b22, #121a26); border: 2px solid #8a6a2f; border-radius: 14px; padding: 26px 32px; text-align: center; color: #e8e2d0; box-shadow: 0 0 60px rgba(255,180,60,0.25); }
+.panel h1 { margin: 0; font-size: 44px; letter-spacing: 6px; color: #ffd166; text-shadow: 0 0 24px rgba(255,180,60,0.6); }
+.panel h2 { margin: 4px 0 14px; font-size: 17px; font-weight: normal; font-style: italic; color: #9be8ff; }
+.panel p { font-size: 15px; line-height: 1.55; }
+.panel .controls { font-size: 13px; color: #cfd6e4; }
+.panel .fine { font-size: 12px; color: #8d97a8; font-style: italic; }
+.panel button { font-family: inherit; font-size: 18px; font-weight: bold; color: #201400; background: linear-gradient(#ffe08a, #e8a91c); border: none; border-radius: 10px; padding: 12px 26px; cursor: pointer; margin-top: 8px; }
+.panel button:hover { filter: brightness(1.12); }
+#err { position: absolute; left: 12px; top: 44%; color: #ff6b6b; font-size: 14px; z-index: 9; }

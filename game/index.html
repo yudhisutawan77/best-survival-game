@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberlight — Survive the Ashen Vale</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <div id="hud">
+      <div id="topbar">
+        <div class="meters">
+          <div class="meter"><span class="ico">❤</span><div class="bar"><div id="hpFill" class="fill hp"></div></div><b id="hpText">100</b></div>
+          <div class="meter"><span class="ico">🍖</span><div class="bar"><div id="huFill" class="fill hu"></div></div><b id="huText">100</b></div>
+          <div class="meter"><span class="ico">🕯</span><div class="bar"><div id="oilFill" class="fill oil"></div></div><b id="oilText">60</b></div>
+        </div>
+        <div id="clockbox"><span id="nightBadge" class="badge day">DAY 1</span><span id="clock">Day 1 — Day 06:00</span></div>
+        <div id="inv">
+          <span title="Wood">🪵 <b id="invWood">0</b></span>
+          <span title="Stone">🪨 <b id="invStone">0</b></span>
+          <span title="Berries">🫐 <b id="invBerry">2</b></span>
+          <span title="Amber oil">🛢 <b id="invOil">0</b></span>
+          <button id="eatBtn" title="Eat a berry (+12 hunger)">Eat 🫐</button>
+        </div>
+      </div>
+      <div id="objective">Survive 7 nights — gather, build a campfire, then raise the Signal Beacon.</div>
+      <div id="toasts"></div>
+    </div>
+    <div id="help">WASD move • Click: gather / swing lantern • E gather • 1 Torch 2 Campfire 3 Post 4 Cook 5 Bandage 6 Beacon • Q build • F lantern • L light Beacon • P pause • M mute</div>
+
+    <div id="hotbar">
+      <div class="slot" data-id="torch" title="Torch — 2 wood + 1 oil"><span class="key">1</span><span class="nm">🔦 Torch</span><span class="cost">2🪵 1🛢</span></div>
+      <div class="slot" data-id="campfire" title="Campfire — 5 wood + 3 stone"><span class="key">2</span><span class="nm">🔥 Campfire</span><span class="cost">5🪵 3🪨</span></div>
+      <div class="slot" data-id="post" title="Lantern Post — 4 wood + 2 oil"><span class="key">3</span><span class="nm">🏮 Post</span><span class="cost">4🪵 2🛢</span></div>
+      <div class="slot" data-id="meal" title="Cooked Berries — 2 berries, needs campfire"><span class="key">4</span><span class="nm">🍲 Cook</span><span class="cost">2🫐 🔥</span></div>
+      <div class="slot" data-id="bandage" title="Moss Bandage — 1 berry, +30 health"><span class="key">5</span><span class="nm">🩹 Bandage</span><span class="cost">1🫐</span></div>
+      <div class="slot" data-id="beacon" title="Signal Beacon — 25 wood + 10 stone + 8 oil"><span class="key">6</span><span class="nm">🗼 Beacon</span><span class="cost">25🪵 10🪨 8🛢</span></div>
+    </div>
+
+    <div id="title" class="overlay">
+      <div class="panel">
+        <h1>EMBERLIGHT</h1>
+        <h2>Seven Nights in the Ashen Vale</h2>
+        <p>Your lantern flame is your only weapon, stove, and warmth — and every drop of
+        oil you burn to hold back the night is oil you cannot cook or build with.
+        Gather by day. When the Hollow wisps come at night, only light keeps them off you.
+        Build the <b>Signal Beacon</b> and keep its fire alive until dawn of <b>Day 8</b> to be rescued.</p>
+        <p class="controls">WASD / Arrows — move &nbsp;•&nbsp; Click — gather, swing lantern &nbsp;•&nbsp; E — gather nearest<br>
+        1–6 — craft / build &nbsp;•&nbsp; Q — place building &nbsp;•&nbsp; F — lantern &nbsp;•&nbsp; L — light Beacon &nbsp;•&nbsp; P — pause</p>
+        <button id="startBtn">▶ &nbsp;Enter the Vale</button>
+        <p class="fine">A complete survival game: day &amp; night, health &amp; hunger, inventory, gathering, building, and things in the dark. No network, no account — just you and the night.</p>
+      </div>
+    </div>
+
+    <div id="gameover" class="overlay" style="display:none">
+      <div class="panel">
+        <h1 id="overTitle">THE VALE TOOK YOU</h1>
+        <p id="overReason"></p>
+        <p id="overStats"></p>
+        <button id="againBtn">↻ &nbsp;Try Again (R)</button>
+      </div>
+    </div>
+
+    <div id="err"></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
